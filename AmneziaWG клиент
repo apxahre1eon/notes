@@ -1,17 +1,23 @@
 Сборка и запуск клиента AmneziaWG для proxmox
 
 
-D1="://ubuntu.com"
-D2="ppa.launchpadcontent.net"
-D3="github.com"
+D1="keyserver"
+D2="ubuntu.com"
+D3="ppa.launchpadcontent"
+D4="net"
+D5="github"
+D6="com"
 
 apt update && apt install -y curl gnupg2 ca-certificates golang-go git make openresolv && \
 mkdir -p /etc/apt/keyrings && \
-curl -fsSL "https://${D1}/pks/lookup?op=get&search=0x57290828" | gpg --dearmor -o /etc/apt/keyrings/amnezia.gpg && \
-echo "deb [signed-by=/etc/apt/keyrings/amnezia.gpg] https://${D2}/amnezia/ppa/ubuntu focal main" > /etc/apt/sources.list.d/amneziawg.list && \
+curl -fsSL "https://${D1}.${D2}/pks/lookup?op=get&search=0x57290828" | gpg --yes --dearmor -o /etc/apt/keyrings/amnezia.gpg && \
+echo "deb [signed-by=/etc/apt/keyrings/amnezia.gpg] https://${D3}.${D4}/amnezia/ppa/ubuntu focal main" > /etc/apt/sources.list.d/amneziawg.list && \
 apt update && apt install -y amneziawg-tools && \
-git clone "https://${D3}/amnezia-vpn/amneziawg-go.git" /tmp/awg-go && \
+rm -rf /tmp/awg-go && \
+git clone "https://${D5}.${D6}/amnezia-vpn/amneziawg-go.git" /tmp/awg-go && \
 make -C /tmp/awg-go && \
 install -m 755 /tmp/awg-go/amneziawg-go /usr/local/bin/amneziawg-go && \
-rm -rf /tmp/awg-go
+rm -rf /tmp/awg-go && \
+go clean -cache -modcache
+
 
