@@ -1,0 +1,12 @@
+Сборка и запуск клиента AmneziaWG для proxmox
+
+
+apt update && apt install -y curl gnupg2 ca-certificates golang-go git make openresolv && \
+mkdir -p /etc/apt/keyrings && \
+curl -fsSL "https://ubuntu.com" | gpg --dearmor -o /etc/apt/keyrings/amnezia.gpg && \
+echo "deb [signed-by=/etc/apt/keyrings/amnezia.gpg] https://launchpadcontent.net focal main" > /etc/apt/sources.list.d/amneziawg.list && \
+apt update && apt install -y amneziawg-tools && \
+git clone "https://github.com" /tmp/awg-go && \
+make -C /tmp/awg-go && \
+install -m 755 /tmp/awg-go/amneziawg-go /usr/local/bin/amneziawg-go && \
+rm -rf /tmp/awg-go
